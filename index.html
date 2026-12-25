@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a2e45">
+<title>ATVSLĐ &amp; Y tế lao động</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#f4f6f8;color:#16232e;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+#cho{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;background:#f4f6f8}
+#cho[hidden],#lau[hidden]{display:none}
+#cho img{width:72px;height:72px}
+#cho p{margin:0}
+a{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:8px;background:#0b5c7f;color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+<iframe id="web" title="ATVSLĐ và Y tế lao động" allow="clipboard-write; fullscreen"></iframe>
+<div id="cho" role="status"><img src="icon-192.png" alt=""><p>Đang mở webapp…</p>
+<div id="lau" hidden><p>Webapp mở lâu hơn bình thường. Hãy kiểm tra mạng, hoặc mở trực tiếp.</p><a id="thang">Mở trực tiếp</a></div></div>
+<script>
+// Địa chỉ webapp Apps Script (kết thúc bằng /exec). Không ghi số liệu hay mật khẩu vào kho này.
+const WEBAPP = 'https://script.google.com/macros/s/AKfycbxUEwUDUekVFQ1_XxFrQwPG3KNBPdp7rwFgEXXba_mIg8iVK1RHjAFJU3fg4CuZsTXKUA/exec';
+const $ = i => document.getElementById(i);
+addEventListener('message', e => {
+  if (e.data === 'atvsld:san-sang' && /^https:\/\/[\w.-]+\.googleusercontent\.com$/.test(e.origin)) $('cho').hidden = true;
+});
+$('thang').href = WEBAPP;
+$('web').src = WEBAPP;
+setTimeout(() => { $('lau').hidden = false; }, 20000);
+</script>
+<noscript>Hãy bật JavaScript để dùng webapp.</noscript>
+</body>
+</html>
