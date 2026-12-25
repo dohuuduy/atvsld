@@ -6,34 +6,81 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a2e45">
 <title>ATVSLĐ &amp; Y tế lao động</title>
+<link rel="preconnect" href="https://script.google.com">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#f4f6f8;color:#16232e;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:#0a2e45;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
-#cho{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;background:#f4f6f8}
-#cho[hidden],#lau[hidden]{display:none}
-#cho img{width:72px;height:72px}
-#cho p{margin:0}
-a{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:8px;background:#0b5c7f;color:#fff;text-decoration:none}
+#cho{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:#0a2e45;color:#fff;transition:opacity .25s,visibility .25s}
+#cho.xong{opacity:0;visibility:hidden}
+#cho svg{width:190px;height:190px;overflow:visible}
+h1{margin:14px 0 0;font-size:22px;line-height:1.3;font-weight:650;max-width:15em}h1 span{display:inline-block}
+/* Một vòng 6 giây: mũ, kính, áo phản quang, đạt */
+#cho .do{animation:6s cubic-bezier(.3,1.4,.5,1) infinite both;transform-box:fill-box;transform-origin:center}
+.mu{animation-name:mu!important}.kinh{animation-name:kinh!important}.ao{animation-name:ao!important}.dat{animation-name:dat!important}
+@keyframes mu{0%,3%{transform:translateY(-46px) rotate(-14deg);opacity:0}12%,94%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes kinh{0%,24%{transform:translateX(46px);opacity:0}33%,94%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes ao{0%,44%{transform:translateY(34px);opacity:0}53%,94%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes dat{0%,64%{transform:scale(0);opacity:0}72%,94%{transform:none;opacity:1}100%{opacity:0}}
+.nguoi{animation:nhun 1.500s ease-in-out infinite alternate;transform-origin:60px 120px}
+@keyframes nhun{from{transform:rotate(-1.500deg)}to{transform:rotate(1.500deg)}}
+.loi{display:grid;margin:16px 0 0;color:#ffd24a;font-weight:600}
+.loi span{grid-area:1/1;opacity:0;animation:loi 6s linear infinite both}
+.loi span:nth-child(2){animation-name:loi2}.loi span:nth-child(3){animation-name:loi3}.loi span:nth-child(4){animation-name:loi4}
+@keyframes loi{0%{opacity:0}4%,20%{opacity:1}23%,100%{opacity:0}}
+@keyframes loi2{0%,22%{opacity:0}26%,40%{opacity:1}43%,100%{opacity:0}}
+@keyframes loi3{0%,42%{opacity:0}46%,60%{opacity:1}63%,100%{opacity:0}}
+@keyframes loi4{0%,62%{opacity:0}66%,95%{opacity:1}100%{opacity:0}}
+#tin{margin:6px 0 0;min-height:3em;max-width:24em;color:#c4d6e1;font-size:15px}
+#tin b{animation:cham 1.200s linear infinite}#tin b:nth-child(2){animation-delay:.2s}#tin b:nth-child(3){animation-delay:.4s}
+@keyframes cham{0%,60%,100%{opacity:.2}30%{opacity:1}}
+@media(max-height:420px){#cho svg{width:110px;height:110px}h1{font-size:18px;max-width:none}#tin{min-height:0}}
+@media(prefers-reduced-motion:reduce){#cho,#cho .do,.nguoi,.loi span,#tin b{animation:none!important;transition:none}.loi span:nth-child(4){opacity:1}}
 </style>
+<script>
+// Nghe trước khi khung bắt đầu tải. Webapp báo đã sẵn sàng thì màn hình chờ mờ đi.
+let xong = false;
+addEventListener('message', e => {
+  if (e.data !== 'atvsld:san-sang' || !/^https:\/\/[\w.-]+\.googleusercontent\.com$/.test(e.origin)) return;
+  xong = true; document.getElementById('cho').classList.add('xong');
+});
+</script>
 </head>
 <body>
-<iframe id="web" title="ATVSLĐ và Y tế lao động" allow="clipboard-write; fullscreen"></iframe>
-<div id="cho" role="status"><img src="icon-192.png" alt=""><p>Đang mở webapp…</p>
-<div id="lau" hidden><p>Webapp mở lâu hơn bình thường. Hãy kiểm tra mạng, hoặc mở trực tiếp.</p><a id="thang">Mở trực tiếp</a></div></div>
+<!-- Địa chỉ webapp Apps Script, kết thúc bằng /exec. Không ghi số liệu hay mật khẩu vào kho này. -->
+<iframe id="web" title="ATVSLĐ và Y tế lao động" allow="clipboard-write; fullscreen" src="https://script.google.com/macros/s/AKfycbxUEwUDUekVFQ1_XxFrQwPG3KNBPdp7rwFgEXXba_mIg8iVK1RHjAFJU3fg4CuZsTXKUA/exec"></iframe>
+<div id="cho">
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    <g class="nguoi">
+      <path d="M22 120c0-22 14-33 38-33s38 11 38 33z" fill="#3f86ad"/>
+      <g class="do ao"><path d="M30 120V95c5-4 11-6.500 18-7.500L60 104l12-16.500c7 1 13 3.500 18 7.500v25z" fill="#ff7a1a"/><path d="M37 91.500h7V120h-7zM76 91.500h7V120h-7zM30 107h60v6H30z" fill="#f4f7c5"/></g>
+      <path d="M52 76h16v12c0 5-3.500 8-8 8s-8-3-8-8z" fill="#e0a878"/>
+      <circle cx="36.500" cy="57" r="5" fill="#e0a878"/><circle cx="83.500" cy="57" r="5" fill="#e0a878"/>
+      <path d="M37 50c0-16 9-25 23-25s23 9 23 25v9c0 14-10 23-23 23S37 73 37 59z" fill="#f2c094"/>
+      <path d="M37 50c0-17 9-26 23-26s23 9 23 26c-6-2-9-6-10-10-8 4-22 4-28 1-1 4-4 8-8 9z" fill="#3a2a22"/>
+      <circle cx="51" cy="57" r="2.600" fill="#2a1d17"/><circle cx="69" cy="57" r="2.600" fill="#2a1d17"/>
+      <path d="M51 69c5 5.500 13 5.500 18 0" fill="none" stroke="#2a1d17" stroke-width="2.600" stroke-linecap="round"/>
+      <g class="do kinh"><path d="M38 54h44" stroke="#dff4ff" stroke-width="2.500"/><rect x="42" y="50" width="16" height="13" rx="5" fill="#9adcff" fill-opacity=".55" stroke="#dff4ff" stroke-width="2.500"/><rect x="62" y="50" width="16" height="13" rx="5" fill="#9adcff" fill-opacity=".55" stroke="#dff4ff" stroke-width="2.500"/></g>
+      <g class="do mu"><path d="M34 42c0-17 11-27 26-27s26 10 26 27z" fill="#ffc61a"/><path d="M55 13h10v24H55z" fill="#ffdc6b"/><rect x="28" y="40" width="64" height="6.500" rx="3.250" fill="#eba900"/></g>
+    </g>
+    <g class="do dat"><circle cx="101" cy="83" r="13" fill="#2fa35a" stroke="#0a2e45" stroke-width="3"/><path d="M95 83.500l4.500 4.500 8-9" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg>
+  <h1><span>An toàn, vệ sinh lao động</span> <span>và Y tế lao động</span></h1>
+  <p class="loi" aria-hidden="true"><span>Đội mũ bảo hộ</span><span>Đeo kính bảo hộ</span><span>Mặc áo phản quang</span><span>Đủ đồ bảo hộ, vào việc thôi!</span></p>
+  <p id="tin" role="status">Đang tải <b>.</b><b>.</b><b>.</b></p>
+</div>
 <script>
-// Địa chỉ webapp Apps Script (kết thúc bằng /exec). Không ghi số liệu hay mật khẩu vào kho này.
-const WEBAPP = 'https://script.google.com/macros/s/AKfycbxUEwUDUekVFQ1_XxFrQwPG3KNBPdp7rwFgEXXba_mIg8iVK1RHjAFJU3fg4CuZsTXKUA/exec';
-const $ = i => document.getElementById(i);
-addEventListener('message', e => {
-  if (e.data === 'atvsld:san-sang' && /^https:\/\/[\w.-]+\.googleusercontent\.com$/.test(e.origin)) $('cho').hidden = true;
+const tin = document.getElementById('tin'), web = document.getElementById('web').src;
+const noi = (giay, viec) => setTimeout(() => { if (!xong) viec(); }, giay * 1000);
+// Chờ lâu thì tự mở thẳng webapp. Đang mất mạng thì đợi có mạng rồi tải lại, tránh rơi vào trang lỗi của trình duyệt.
+noi(10, () => { tin.textContent = 'Lâu hơn bình thường, sắp chuyển sang mở trực tiếp'; });
+noi(15, () => {
+  if (navigator.onLine !== false) return location.replace(web);
+  tin.textContent = 'Chưa có mạng. Trang sẽ tự mở lại khi có mạng'; addEventListener('online', () => location.reload());
 });
-$('thang').href = WEBAPP;
-$('web').src = WEBAPP;
-setTimeout(() => { $('lau').hidden = false; }, 20000);
 </script>
-<noscript>Hãy bật JavaScript để dùng webapp.</noscript>
+<noscript><style>#cho{display:none}</style></noscript>
 </body>
 </html>
